@@ -27,23 +27,22 @@
     <main>
       <h1>Projects</h1>
 
-      <!-- NEW POSTS GO HERE: copy a whole <article> block and paste it right below this line (newest on top) -->
-
       <article class="project">
-        <small>Month Year</small>
+        <h3>Aug 2026</h3>
 
-        <!-- Remove the comment marks around each image line once you've added the file to your repo -->
-        <!-- <img src="images/piece-1.png" alt="Describe image 1"> -->
-        <!-- <img src="images/piece-2.png" alt="Describe image 2"> -->
-        <!-- <img src="images/piece-3.png" alt="Describe image 3"> -->
+        <img src="images/post2/frontview.png" alt="shotgun">
+        <img src="images/post2/rearview.png" alt="shotgun">
+        <img src="images/post2/fling.png" alt="shotgun">
+        <video controls src="images/post2/thirdmodelshowcase.mp4"></video>
+
       </article>
 
       <article class="project">
-        <small>Aug 2026</small>
-        <!-- Remove the comment marks around each image line once you've added the file to your repo -->
-        <!-- <img src="images/piece-1.png" alt="Describe image 1"> -->
-        <!-- <img src="images/piece-2.png" alt="Describe image 2"> -->
-        <!-- <img src="images/piece-3.png" alt="Describe image 3"> -->
+        <h3>Aug 2026</h3>
+        <img src="images/post1/frontview.png" alt="front view">
+        <img src="images/post1/rearview.png" alt="rear view">
+        <img src="images/post1/frontwire.png" alt="wireframe">
+        <img src="images/post1/wave.png" alt="hes poorly rigged">
       </article>
 
     </main>
@@ -52,6 +51,24 @@
       &copy; 2026 Dev
     </footer>
   </div>
+  <script>
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    const big = document.createElement("img");
+    box.appendChild(big);
+    document.body.appendChild(box);
+
+    document.querySelectorAll(".project img").forEach(function (img) {
+      img.addEventListener("click", function () {
+        big.src = img.src;
+        big.alt = img.alt;
+        box.style.display = "flex";
+      });
+    });
+    box.addEventListener("click", function () {
+      box.style.display = "none";
+    });
+  </script>
 </body>
 
 </html>
