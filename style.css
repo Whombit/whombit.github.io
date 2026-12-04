@@ -32,7 +32,7 @@ section {
 
 .project {
     background: #111;
-    border: 1px solid #333;
+    border: 3px solid #333;
     border-radius: 8px;
     padding: 1rem;
     margin-bottom: 1rem;
@@ -62,5 +62,47 @@ section {
 
 .project img {
     max-width: 100%;
+    border-radius: 8px;
+}
+
+/* small grid of thumbnails inside each post */
+.project {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.5rem;
+}
+
+.project> :not(img) {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.project img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+/* click-to-enlarge viewer */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    cursor: zoom-out;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 95vh;
+}
+
+/* videos span the full width of the post */
+.project video {
+    width: 100%;
     border-radius: 8px;
 }
